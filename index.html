@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>湖北黄冈 - 英雄城市，人文黄冈</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 引入Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <!-- 引入Google字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#C41E3A', // 黄冈红色（革命文化）
+            secondary: '#2E7D32', // 绿色（自然生态）
+            accent: '#F57C00', // 橙色（活力与美食）
+            dark: '#1A202C',
+            light: '#F7FAFC'
+          },
+          fontFamily: {
+            sans: ['Noto Sans SC', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.7);
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-light antialiased">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <nav class="container mx-auto px-4 py-3 flex items-center justify-between bg-transparent">
+      <a href="#" class="flex items-center space-x-2">
+        <span class="text-primary text-3xl"><i class="fa fa-map-marker"></i></span>
+        <span class="text-white font-bold text-xl md:text-2xl text-shadow">湖北黄冈</span>
+      </a>
+      
+      <!-- 桌面导航 -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="text-white hover:text-primary/90 transition-colors font-medium text-shadow">首页</a>
+        <a href="#about" class="text-white hover:text-primary/90 transition-colors font-medium text-shadow">城市介绍</a>
+        <a href="#nature" class="text-white hover:text-primary/90 transition-colors font-medium text-shadow">自然风光</a>
+        <a href="#food" class="text-white hover:text-primary/90 transition-colors font-medium text-shadow">特色美食</a>
+        <a href="#culture" class="text-white hover:text-primary/90 transition-colors font-medium text-shadow">文化底蕴</a>
+        <a href="#development" class="text-white hover:text-primary/90 transition-colors font-medium text-shadow">发展现状</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <button id="menu-toggle" class="md:hidden text-white text-2xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </nav>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-dark/95 bg-blur">
+      <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <a href="#home" class="text-white hover:text-primary/90 transition-colors font-medium py-2 border-b border-gray-700">首页</a>
+        <a href="#about" class="text-white hover:text-primary/90 transition-colors font-medium py-2 border-b border-gray-700">城市介绍</a>
+        <a href="#nature" class="text-white hover:text-primary/90 transition-colors font-medium py-2 border-b border-gray-700">自然风光</a>
+        <a href="#food" class="text-white hover:text-primary/90 transition-colors font-medium py-2 border-b border-gray-700">特色美食</a>
+        <a href="#culture" class="text-white hover:text-primary/90 transition-colors font-medium py-2 border-b border-gray-700">文化底蕴</a>
+        <a href="#development" class="text-white hover:text-primary/90 transition-colors font-medium py-2">发展现状</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="黄冈风景" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-dark/50"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 z-10 text-center">
+      <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white mb-4 animate-[fadeIn_1.5s_ease-in-out] text-shadow-lg">
+        湖北黄冈
+      </h1>
+      <p class="text-[clamp(1.2rem,3vw,1.8rem)] text-white/90 max-w-3xl mx-auto mb-8 animate-[fadeIn_2s_ease-in-out] text-shadow">
+        英雄的城市 · 人文的黄冈 · 教育的圣地
+      </p>
+      <a href="#about" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-full transition-all transform hover:scale-105 animate-[bounce_2s_infinite]">
+        了解更多 <i class="fa fa-arrow-down ml-2"></i>
+      </a>
+    </div>
+    
+    <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+      <a href="#about" class="text-white animate-bounce">
+        <i class="fa fa-angle-double-down text-3xl"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 城市介绍 -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">英雄城市，人文黄冈</h2>
+        <div class="w-20 h-1 bg-primary mx-auto"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1">
+          <h3 class="text-2xl font-semibold mb-4 text-primary">黄冈概况</h3>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            黄冈市位于湖北省东部、大别山南麓、长江中游北岸，是武汉城市圈的重要组成部分。全市版图面积1.74万平方公里，总人口750万，辖1区2市7县及1个国家级高新区。
+          </p>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            黄冈是著名的革命老区、红色热土，是鄂豫皖革命根据地的中心，红四方面军、红二十五军、红二十八军都诞生在这里，为中国革命胜利作出了重要贡献。
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            这里不仅是英雄的城市，更是教育的圣地，黄冈教育品牌享誉全国。同时，黄冈拥有丰富的自然资源和人文景观，是一座宜居宜游的魅力城市。
+          </p>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-gray-100 p-4 rounded-lg text-center transform transition-transform hover:scale-105">
+              <span class="block text-3xl font-bold text-primary mb-1">1.74万</span>
+              <span class="text-gray-600 text-sm">平方公里面积</span>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-lg text-center transform transition-transform hover:scale-105">
+              <span class="block text-3xl font-bold text-primary mb-1">750万</span>
+              <span class="text-gray-600 text-sm">总人口</span>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-lg text-center transform transition-transform hover:scale-105">
+              <span class="block text-3xl font-bold text-primary mb-1">10</span>
+              <span class="text-gray-600 text-sm">区县数量</span>
+            </div>
+            <div class="bg-gray-100 p-4 rounded-lg text-center transform transition-transform hover:scale-105">
+              <span class="block text-3xl font-bold text-primary mb-1">1995</span>
+              <span class="text-gray-600 text-sm">设市年份</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="order-1 md:order-2 relative">
+          <img src="https://pic.616pic.com/ys_bnew_img/00/24/41/1kG6tXqCjC.jpg" alt="黄冈城市风光" class="w-full h-auto rounded-lg shadow-xl">
+          <div class="absolute -bottom-6 -left-6 bg-primary text-white p-4 rounded-lg shadow-lg hidden md:block">
+            <p class="font-bold text-xl">2000+年</p>
+            <p class="text-sm">建城历史</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 自然风光 -->
+  <section id="nature" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">秀美风光，生态黄冈</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">黄冈地处大别山南麓，长江之滨，拥有丰富的自然景观和生态资源，是休闲度假的理想之地。</p>
+        <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 景点1 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg group transform transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-60">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/24/41/1kG6tXqCjC.jpg" alt="大别山" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-4 text-white">
+                <p class="text-sm"><i class="fa fa-map-marker mr-1"></i> 黄冈市罗田县</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-secondary">大别山国家森林公园</h3>
+            <p class="text-gray-600 text-sm">
+              大别山是中国著名的革命老区，也是国家级森林公园，主峰天堂寨海拔1729米，素有"中原第一峰"之称，自然风光雄奇壮丽。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点2 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg group transform transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-60">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="遗爱湖" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-4 text-white">
+                <p class="text-sm"><i class="fa fa-map-marker mr-1"></i> 黄冈市黄州区</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-secondary">遗爱湖公园</h3>
+            <p class="text-gray-600 text-sm">
+              遗爱湖是黄冈市区内的城中湖，因苏轼《遗爱亭记》而得名，公园总面积5.03平方公里，是国家AAAA级旅游景区，市民休闲游憩的好去处。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点3 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg group transform transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-60">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/24/41/1kG6tXqCjC.jpg" alt="薄刀峰" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-4 text-white">
+                <p class="text-sm"><i class="fa fa-map-marker mr-1"></i> 黄冈市罗田县</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-secondary">薄刀峰风景区</h3>
+            <p class="text-gray-600 text-sm">
+              薄刀峰原名鹤皋峰，因其峰高耸入云，岩壁陡峻，形似薄刀而得名，是大别山国家森林公园的核心景区之一，以奇松、怪石、云海著称。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点4 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg group transform transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-60">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/24/41/1kG6tXqCjC.jpg" alt="龟峰山" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-4 text-white">
+                <p class="text-sm"><i class="fa fa-map-marker mr-1"></i> 黄冈市麻城市</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-secondary">龟峰山风景区</h3>
+            <p class="text-gray-600 text-sm">
+              龟峰山以其山形酷似一只昂首吞日的巨龟而得名，主峰海拔1320米，是国家AAAA级景区，尤以世界罕见的古杜鹃群落著称，有"杜鹃花城"之美誉。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点5 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg group transform transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-60">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="五祖寺" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-4 text-white">
+                <p class="text-sm"><i class="fa fa-map-marker mr-1"></i> 黄冈市黄梅县</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-secondary">五祖寺</h3>
+            <p class="text-gray-600 text-sm">
+              五祖寺是中国佛教禅宗第五代祖师弘忍大师的弘法道场，也是六祖慧能得法受衣钵之圣地，始建于唐永徽五年（654年），为全国重点文物保护单位。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 景点6 -->
+        <div class="bg-white rounded-lg overflow-hidden shadow-lg group transform transition-all duration-300 hover:-translate-y-2">
+          <div class="relative overflow-hidden h-60">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="东坡赤壁" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-4 text-white">
+                <p class="text-sm"><i class="fa fa-map-marker mr-1"></i> 黄冈市黄州区</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-secondary">东坡赤壁</h3>
+            <p class="text-gray-600 text-sm">
+              东坡赤壁是全国重点文物保护单位，因苏轼被贬黄州期间在此写下《赤壁赋》《念奴娇·赤壁怀古》等千古名篇而闻名，素有"文赤壁"之称。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色美食 -->
+  <section id="food" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">舌尖上的黄冈</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">黄冈美食融合了鄂东地区的特色风味，既有山野之鲜，又有江湖之味，让人回味无穷。</p>
+        <div class="w-20 h-1 bg-accent mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 美食1 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg mb-4 h-64">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="黄州萝卜" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-accent group-hover:underline">黄州萝卜</h3>
+          <p class="text-gray-600 text-sm">黄州萝卜是黄冈市黄州区特产，中国国家地理标志产品，有"土人参"之称，肉质脆嫩，味甜多汁。</p>
+        </div>
+        
+        <!-- 美食2 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg mb-4 h-64">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="巴河藕" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-accent group-hover:underline">巴河藕</h3>
+          <p class="text-gray-600 text-sm">巴河藕产自黄冈市浠水县巴河镇，以其洁白如玉、藕身粗壮、肉质肥厚、味道清甜而闻名，是鄂东名产。</p>
+        </div>
+        
+        <!-- 美食3 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg mb-4 h-64">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="麻城肉糕" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-accent group-hover:underline">麻城肉糕</h3>
+          <p class="text-gray-600 text-sm">麻城肉糕是黄冈麻城市的传统名菜，以鲜鱼、猪肉为主要原料，蒸制而成，口感鲜嫩，风味独特，是当地宴席必备之品。</p>
+        </div>
+        
+        <!-- 美食4 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg mb-4 h-64">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="罗田板栗" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-accent group-hover:underline">罗田板栗</h3>
+          <p class="text-gray-600 text-sm">罗田板栗是黄冈罗田县特产，中国国家地理标志产品，以其个大、肉厚、味甜、营养丰富而享誉国内外，有"板栗之乡"之称。</p>
+        </div>
+        
+        <!-- 美食5 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg mb-4 h-64">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="蕲春酸米粉" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-accent group-hover:underline">蕲春酸米粉</h3>
+          <p class="text-gray-600 text-sm">蕲春酸米粉是黄冈蕲春县的传统特色食品，以优质大米为原料，经传统工艺发酵制作而成，口感爽滑，酸味独特。</p>
+        </div>
+        
+        <!-- 美食6 -->
+        <div class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg mb-4 h-64">
+            <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="黄梅鱼面" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <h3 class="text-xl font-bold text-accent group-hover:underline">黄梅鱼面</h3>
+          <p class="text-gray-600 text-sm">黄梅鱼面是黄冈黄梅县的传统名吃，以鲜鱼、面粉为主要原料，经多道工序制作而成，既可作主食，又可作菜肴。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文化底蕴 -->
+  <section id="culture" class="py-20 bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">千年文脉，底蕴深厚</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto">黄冈历史悠久，文化灿烂，是楚文化的重要发祥地之一，孕育了众多杰出人才和独特的文化遗产。</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+        <div>
+          <h3 class="text-2xl font-semibold mb-6 text-primary">教育之乡</h3>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            黄冈教育享誉全国，"黄冈中学"更是成为中国基础教育的一个品牌。黄冈历来重视教育，文风鼎盛，人才辈出，从这里走出了无数优秀学子。
+          </p>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            黄冈拥有深厚的教育传统，自宋代以来，这里就书院林立，学风浓厚。今天的黄冈，依然保持着对教育的高度重视，形成了独特的教育文化。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <div class="bg-gray-800 px-4 py-2 rounded-full text-sm flex items-center">
+              <i class="fa fa-graduation-cap text-primary mr-2"></i> 黄冈中学
+            </div>
+            <div class="bg-gray-800 px-4 py-2 rounded-full text-sm flex items-center">
+              <i class="fa fa-book text-primary mr-2"></i> 百年名校
+            </div>
+            <div class="bg-gray-800 px-4 py-2 rounded-full text-sm flex items-center">
+              <i class="fa fa-users text-primary mr-2"></i> 人才辈出
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="https://pic.616pic.com/ys_bnew_img/00/04/07/5Q8gR1sCzL.jpg" alt="黄冈教育" class="w-full h-auto rounded-lg shadow-xl">
+          <div class="absolute -top-4 -right-4 bg-primary text-white p-4 rounded-lg shadow-lg hidden md:block">
+            <p class="font-bold text-xl">1904年</p>
+            <p class="text-sm">黄冈中学建校</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 历史名人 -->
+        <div class="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm transform transition-transform hover:scale-105">
+          <div class="text-primary text-4xl mb-4"><i class="fa fa-user-circle"></i></div>
+          <h3 class="text-xl font-bold mb-4">历史名人</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-2"></i>
+              <span>李时珍 - 明代著名医药学家，《本草纲目》作者</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-2"></i>
+              <span>苏轼 - 宋代文学家，在黄州写下众多名篇</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-2"></i>
+              <span>毕昇 - 北宋发明家，活字印刷术的发明者</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-2"></i>
+              <span>李四光 - 著名地质学家，中国现代地质学奠基人</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- 革命文化 -->
+        <div class="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm transform transition-transform hover:scale-105">
+          <div class="text-primary text-4xl mb-4"><i class="fa fa-flag"></i></div>
+          <h3 class="text-xl font-bold mb-4">革命文化</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li class="flex items-start">
+              <i class="fa fa-history text-primary mt-1 mr-2"></i>
+              <span>黄麻起义 - 中国共产党领导的著名武装起义</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-history text-primary mt-1 mr-2"></i>
+              <span>鄂豫皖革命根据地 - 中国重要的革命根据地</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-history text-primary mt-1 mr-2"></i>
+              <span>红四方面军诞生地 - 中国工农红军主力之一</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-history text-primary mt-1 mr-2"></i>
+              <span>200多位开国将帅出自黄冈地区</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- 地方文化 -->
+        <div class="bg-gray-800/50 rounded-lg p-6 backdrop-blur-sm transform transition-transform hover:scale-105">
+          <div class="text-primary text-4xl mb-4"><i class="fa fa-music"></i></div>
+          <h3 class="text-xl font-bold mb-4">地方文化</h3>
+          <ul class="space-y-3 text-gray-300">
+            <li class="flex items-start">
+              <i class="fa fa-music text-primary mt-1 mr-2"></i>
+              <span>黄梅戏 - 中国五大戏曲剧种之一，发源于黄梅县</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-paint-brush text-primary mt-1 mr-2"></i>
+              <span>黄冈民间艺术 - 剪纸、皮影戏、刺绣等丰富多彩</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-medkit text-primary mt-1 mr-2"></i>
+              <span>蕲春艾灸 - 国家级非物质文化遗产</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-book text-primary mt-1 mr-2"></i>
+              <span>东坡文化 - 苏轼在黄州留下的文化遗产</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 发展现状 -->
+  <section id="development" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">活力黄冈，发展新貌</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">近年来，黄冈市经济社会发展迅速，城市面貌日新月异，正在谱写高质量发展的新篇章。</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 mb-16">
+        <div>
+          <h3 class="text-2xl font-semibold mb-6 text-primary">经济发展</h3>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            黄冈市坚持新发展理念，大力发展特色产业，推动产业转型升级，经济持续健康发展。农业、制造业、旅游业等产业协调发展，形成了多元支撑的产业体系。
+          </p>
+          <div class="bg-gray-50 p-6 rounded-lg mb-6">
+            <h4 class="font-bold text-lg mb-4">支柱产业</h4>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-3">
+                  <i class="fa fa-leaf"></i>
+                </div>
+                <span>绿色食品加工</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-3">
+                  <i class="fa fa-medkit"></i>
+                </div>
+                <span>大健康产业</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-3">
+                  <i class="fa fa-car"></i>
+                </div>
+                <span>汽车零部件</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mr-3">
+                  <i class="fa fa-plane"></i>
+                </div>
+                <span>文化旅游业</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="bg-gray-50 p-4 rounded-lg shadow-lg">
+            <canvas id="economyChart" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 交通建设 -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2">
+          <div class="h-48 bg-gray-100 flex items-center justify-center">
+            <i class="fa fa-train text-6xl text-primary/70"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3 text-primary">交通建设</h3>
+            <p class="text-gray-600 text-sm mb-4">
+              黄冈交通便利，已形成铁路、公路、水路、航空立体交通网络，京九铁路、合武高铁、黄黄高铁穿境而过，长江黄金水道流经市域，黄冈大别山机场已开通多条航线。
+            </p>
+            <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 城市建设 -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2">
+          <div class="h-48 bg-gray-100 flex items-center justify-center">
+            <i class="fa fa-building text-6xl text-primary/70"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3 text-primary">城市建设</h3>
+            <p class="text-gray-600 text-sm mb-4">
+              黄冈城市面貌日新月异，城市功能不断完善，遗爱湖公园、白潭湖片区、城东新区等一批重点项目建成，城市品位显著提升，宜居宜业宜游的现代化城市格局正在形成。
+            </p>
+            <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 乡村振兴 -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2">
+          <div class="h-48 bg-gray-100 flex items-center justify-center">
+            <i class="fa fa-home text-6xl text-primary/70"></i>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-3 text-primary">乡村振兴</h3>
+            <p class="text-gray-600 text-sm mb-4">
+              黄冈大力实施乡村振兴战略，推进美丽乡村建设，发展特色农业，促进农旅融合，农村人居环境持续改善，农民生活水平不断提高，一幅乡村振兴的美丽画卷正在展开。
+            </p>
+            <a href="#" class="text-primary hover:text-primary/80 font-medium text-sm inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 旅游推荐 -->
+  <section class="py-16 bg-primary/5">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-dark mb-4">欢迎来到黄冈</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">黄冈是一座充满魅力的城市，这里有红色的记忆、绿色的山水、金色的文化，等待您来探索。</p>
+      </div>
+      
+      <div class="text-center">
+        <a href="#" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg">
+          规划您的黄冈之旅 <i class="fa fa-paper-plane ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <i class="fa fa-map-marker text-primary mr-2"></i> 湖北黄冈
+          </h3>
+          <p class="text-gray-400 mb-4">
+            英雄的城市，人文的黄冈，教育的圣地。欢迎您来到这座充满魅力的城市。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-wechat"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">首页</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors">城市介绍</a></li>
+            <li><a href="#nature" class="text-gray-400 hover:text-primary transition-colors">自然风光</a></li>
+            <li><a href="#food" class="text-gray-400 hover:text-primary transition-colors">特色美食</a></li>
+            <li><a href="#culture" class="text-gray-400 hover:text-primary transition-colors">文化底蕴</a></li>
+            <li><a href="#development" class="text-gray-400 hover:text-primary transition-colors">发展现状</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">旅游资源</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">旅游景点</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">旅游攻略</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">酒店住宿</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">交通指南</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">特色商品</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">旅游咨询</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">湖北省黄冈市黄州区</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">0713-1234567</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-envelope text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">info@huanggang-tourism.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-clock-o text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">周一至周日 9:00-18:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+        <p>© 2023 湖北黄冈旅游网. 版权所有.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-dark/90', 'shadow-lg', 'bg-blur');
+        navbar.classList.remove('bg-transparent');
+        
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.remove('bg-dark/90', 'shadow-lg', 'bg-blur');
+        navbar.classList.add('bg-transparent');
+        
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (icon.classList.contains('fa-bars')) {
+        icon.classList.replace('fa-bars', 'fa-times');
+      } else {
+        icon.classList.replace('fa-times', 'fa-bars');
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // 关闭移动菜单（如果打开）
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.replace('fa-times', 'fa-bars');
+        }
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 返回顶部
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 经济发展图表
+    const ctx = document.getElementById('economyChart').getContext('2d');
+    const economyChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+        datasets: [{
+          label: '地区生产总值（亿元）',
+          data: [1921, 2121, 2169, 2458, 2620, 2800],
+          backgroundColor: 'rgba(196, 30, 58, 0.1)',
+          borderColor: 'rgba(196, 30, 58, 1)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          title: {
+            display: true,
+            text: '黄冈市近年经济发展趋势'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            grid: {
+              color: 'rgba(0, 0, 0, 0.05)'
+            }
+          },
+          x: {
+            grid: {
+              display: false
+            }
+          }
+        }
+      }
+    });
+    
+    // 图片懒加载
+    document.addEventListener("DOMContentLoaded", function() {
+      const lazyImages = [].slice.call(document.querySelectorAll("img"));
+      
+      if ("IntersectionObserver" in window) {
+        let lazyImageObserver = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              let lazyImage = entry.target;
+              lazyImage.src = lazyImage.dataset.src || lazyImage.src;
+              lazyImageObserver.unobserve(lazyImage);
+            }
+          });
+        });
+        
+        lazyImages.forEach(function(lazyImage) {
+          lazyImageObserver.observe(lazyImage);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
